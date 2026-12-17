@@ -1,5 +1,8 @@
 # homelab-runbooks
 
+[![CI](https://github.com/ojplayerone/homelab-runbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/ojplayerone/homelab-runbooks/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Runbooks and incident write-ups from a real home lab, cleaned up so you can use them in yours.** A 3-node Proxmox VE HA cluster on local ZFS with replication, Proxmox Backup Server, Docker hosts with Portainer, a NAS over NFS, and a UniFi network.
 
 Everything here was written while doing the work: the commands were run, the failover tests were real, the incidents happened. Then names, addresses and secrets were swapped for placeholders, and CI checks that it stays that way.
