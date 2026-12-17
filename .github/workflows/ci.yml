@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: No lab data (private IPs, MACs, tokens, keys)
+        run: tools/check-no-lab-data.sh
+      - name: ShellCheck
+        run: shellcheck tools/*.sh
+      - name: markdownlint
+        run: npx --yes markdownlint-cli2@0.17 "**/*.md"
