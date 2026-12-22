@@ -22,7 +22,7 @@ Blameless write-ups: what broke, how it was found, what was ruled out, what chan
 | Incident | Lesson |
 |---|---|
 | [Two nights of failed backups after a NAS update](incidents/2026-12-11-backups-failed-on-stale-nfs.md) | A mount that looks fine isn't one that works, and in an HA cluster a node reboot isn't a VM reboot. |
-| [Wi-Fi cameras dropped every time a server rebooted](incidents/2026-12-15-wifi-drops-on-node-reboot.md) | Wireless meshing between wired access points plus a switch-port bounce equals a loop. Home Assistant was innocent. |
+| [Wi-Fi cameras dropped every time a server rebooted](incidents/2026-12-15-wifi-drops-on-node-reboot.md) | Reopened: switching off wireless meshing helped, but the drops came back. Home Assistant was innocent; why one clean test isn't proof. |
 
 ## Templates
 

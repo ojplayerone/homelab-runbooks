@@ -5,9 +5,18 @@
 | Date | 15 Dec 2026 (and, it turned out, every update day before it) |
 | Impact | A Wi-Fi video doorbell, an indoor camera and a door chime went offline every 1–2 minutes for 15–30 minutes after a Proxmox node reboot. Wired cameras and door sensors were fine. |
 | Detected by | Phone notifications during a rolling kernel update |
-| Status | Fixed: wireless meshing off, access points restarted. Verified with a node reboot: zero drops. |
+| Status | **Reopened 19 Dec 2026.** Wireless meshing off and access points restarted gave one clean node reboot, but shorter drops came back later. Root cause not confirmed. |
 
-## Summary
+## Update, 22 Dec 2026: reopened
+
+The drops came back on 19 Dec while the nodes were being moved to a new UPS, with wireless meshing still off, and once more on 22 Dec during a rolling update. They are shorter now: about a minute instead of 15–30.
+
+- Meshing was a reasonable thing to switch off, but it was **not the whole cause**. The summary and root cause below are the original reading from 15 Dec, kept as written.
+- On 22 Dec only one of three node reboots was followed by a drop, so "every node reboot" is no longer accurate either.
+- Current suspect, not proven: spanning tree reacting to link changes on the server ports. Planned test: pull one server's cable on purpose before and after making those ports edge ports.
+- The mistake to learn from: this was closed after **one** clean reboot. An intermittent fault needs a test that reproduces it on demand, then several clean runs.
+
+## Summary (15 Dec)
 
 Every time a Proxmox node rebooted, the Wi-Fi security devices fell off the network. The obvious suspect, Home Assistant (whose VM lived on the rebooted node and which has UniFi integrations), was innocent. The cause was **UniFi wireless meshing** switched on between two access points that are both wired: a server's switch port bouncing triggered a topology change, one AP lost its path to the gateway, fell back to a wireless uplink through the other AP, and spanning tree blocked its port to break the loop.
 
@@ -24,7 +33,7 @@ Every time a Proxmox node rebooted, the Wi-Fi security devices fell off the netw
 | 08:55 | Test 2: full reboot of the Home Assistant OS. No drops. |
 | 09:03 | Node reboot: **zero drops**. |
 
-## Root cause
+## Root cause (as understood on 15 Dec)
 
 Best reading of the evidence (not proven with a packet capture):
 
@@ -62,3 +71,4 @@ Best reading of the evidence (not proven with a packet capture):
 - Change one thing per test. Ten boring tests beat an hour of theories.
 - Read the controller's own log before building a theory.
 - Switch off features your network doesn't use.
+- One clean run after an intermittent fault is a good sign, not proof.
